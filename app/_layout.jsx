@@ -3,6 +3,11 @@ import '@/global.css';
 import { Tabs } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
+const VERDE = '#454B2B';
+const CINZA = '#77766D';
+const FUNDO_BARRA = '#FFFDF8';
+const BORDA = '#E5E0D5';
+
 export default function App() {
   return (
     <GluestackUIProvider mode="dark">
@@ -10,48 +15,57 @@ export default function App() {
         initialRouteName="pagina1"
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: '#E8C96A',     
-          tabBarInactiveTintColor: '#7890B8',  
+          tabBarActiveTintColor: VERDE,
+          tabBarInactiveTintColor: CINZA,
           tabBarStyle: {
-            backgroundColor: '#06152F',         
-            borderTopColor: '#1C3761',         
-            height: 60,
+            backgroundColor: FUNDO_BARRA,
+            borderTopColor: BORDA,
+            borderTopWidth: 1,
+            height: 62,
             paddingBottom: 8,
-            paddingTop: 8,
+            paddingTop: 6,
+          },
+          tabBarLabelStyle: {
+            fontSize: 11,
+            fontWeight: '700',
           },
         }}
       >
         <Tabs.Screen
           name="pagina1"
           options={{
-            title: 'Personagens',
-            tabBarIcon: ({ color, size }) => (
+            title: 'Início',
+            tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
-                 name="person-outline"
+                name={focused ? 'home' : 'home-outline'}
                 size={size}
                 color={color}
               />
             ),
           }}
         />
-<Tabs.Screen
-        name="pagina2"
-        options={{
-          title: 'Filmes',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="videocam-outline" size={size} color={color} />
-          ),
-        }}
-      />
-            
+
+        <Tabs.Screen
+          name="pagina2"
+          options={{
+            title: 'Destinos',
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons
+                name={focused ? 'compass' : 'compass-outline'}
+                size={size}
+                color={color}
+              />
+            ),
+          }}
+        />
 
         <Tabs.Screen
           name="pagina3"
           options={{
-            title: 'Casas',
-            tabBarIcon: ({ color, size }) => (
+            title: 'Geopolítica',
+            tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
-                name="home-outline"
+                name={focused ? 'globe' : 'globe-outline'}
                 size={size}
                 color={color}
               />
